@@ -45,6 +45,5 @@ class PromoCampaignTicketType(DbBase):
 
 class PromoRedemption(DbBase):
     campaign_id: Mapped[UUID] = mapped_column(ForeignKey("promo_campaign.id"))
-    # TODO: point at order.id once features/orders is merged
     order_id: Mapped[UUID]
     discount_amount: Mapped[int] = mapped_column(Integer)

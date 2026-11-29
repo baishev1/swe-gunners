@@ -10,7 +10,7 @@ interface PromoCodeFieldProps {
   disabled?: boolean
 }
 
-// API details are English, so the known rejections map to locale keys (SRS 4.14).
+// API details are English, so the known rejections map to locale keys.
 function promoErrorKey(error: unknown) {
   const status = isAxiosError(error) ? error.response?.status : undefined
   if (status === 404 || status === 422) return 'checkout.promoCode.invalid'

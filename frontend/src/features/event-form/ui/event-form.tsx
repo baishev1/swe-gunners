@@ -40,7 +40,7 @@ export function EventForm({ event, onSaved }: EventFormProps) {
   const [coverImageUrl, setCoverImageUrl] = useState(event?.cover_image_url ?? '')
   const [refundPolicy, setRefundPolicy] = useState(event?.refund_policy ?? '')
   const [assignedSeating, setAssignedSeating] = useState(event?.is_assigned_seating ?? false)
-  // Assigned seating needs a venue with a predefined layout (SRS 4.3.1).
+  // Assigned seating needs a venue with a predefined layout.
   const venueLayout = venues.data?.find((venue) => venue.id === venueId)?.layout_key ?? null
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {

@@ -18,7 +18,7 @@ interface Draft {
   price: string
 }
 
-/** Prices the venue layout's categories; each becomes one ticket type (SRS 4.3.1). */
+/** Prices the venue layout's categories; each becomes one ticket type. */
 export function SeatingSetupCard({ eventId }: { eventId: string }) {
   const { t } = useTranslation()
   const seatMap = useSeatMap(eventId)

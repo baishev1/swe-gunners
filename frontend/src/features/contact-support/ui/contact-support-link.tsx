@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/button'
 
 interface ContactSupportLinkProps {
   eventId?: string
-  /** Attaches the order or ticket the attendee is asking about (SRS 4.13). */
+  /** Attaches the order or ticket the attendee is asking about. */
   orderId?: string
   ticketId?: string
   category?: SupportCategory

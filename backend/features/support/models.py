@@ -14,7 +14,7 @@ class SupportCase(DbBase):
     category: Mapped[str] = mapped_column(String(30))
     subject: Mapped[str] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(30), default="open")
-    # Context the case was opened from (SRS 4.13); filled from the ticket or order.
+    # Context the case was opened from; filled from the ticket or order.
     order_id: Mapped[UUID | None] = mapped_column(ForeignKey("order.id"), default=None)
     ticket_id: Mapped[UUID | None] = mapped_column(ForeignKey("ticket.id"), default=None)
 

@@ -13,7 +13,7 @@ interface PayOrderPanelProps {
   order: Order
 }
 
-/** Simulated payment for a reserved (pending) order; no real money moves (SRS 4.6). */
+/** Simulated payment for a reserved (pending) order; no real money moves. */
 export function PayOrderPanel({ order }: PayOrderPanelProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
