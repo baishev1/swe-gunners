@@ -12,7 +12,6 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "BiletFlow"
     IS_DEV_ENV: bool = True
 
-    # DB — required when IS_DEV_ENV is False
     POSTGRES_USER: str = ""
     POSTGRES_PASSWORD: str = ""
     POSTGRES_SERVER: str = ""
@@ -21,7 +20,6 @@ class Settings(BaseSettings):
     SQLITE_FILE_NAME: str = "database.sqlite"
     DB_ECHO: bool = False
 
-    # Auth
     JWT_SECRET: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30

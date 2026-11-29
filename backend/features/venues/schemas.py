@@ -12,7 +12,7 @@ class VenueBase(BaseModel):
 
 
 class VenueCreate(VenueBase):
-    # One of the predefined seating layouts (SRS 4.3.1); there is no layout editor.
+    # One of the predefined seating layouts; there is no layout editor.
     layout_key: str | None = None
 
     @field_validator("layout_key")

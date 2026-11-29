@@ -15,7 +15,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const { t } = useTranslation()
   const isCheckedIn = ticket.status === 'checked_in'
   const isValid = ticket.status === 'valid'
-  // Cancelled and refunded tickets no longer admit anyone, so they show no QR (SRS 4.9).
+  // Cancelled and refunded tickets no longer admit anyone, so they show no QR.
   const isAdmissible = isValid || isCheckedIn
   const qr = useQuery({
     queryKey: ['ticket-qr', ticket.id],

@@ -14,7 +14,7 @@ import {
   useRemoveStaff,
 } from '../model/use-event-staff'
 
-/** Assigns Event Admins who check attendees in with the mobile app (SRS 1.2, 2.3, 4.8). */
+/** Assigns Event Admins who check attendees in with the mobile app. */
 export function EventStaffManager({ eventId }: { eventId: string }) {
   const { t } = useTranslation()
   const staff = useEventStaff(eventId)

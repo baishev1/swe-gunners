@@ -201,18 +201,15 @@ void main() {
       await start(tester, signedIn: true);
       await event(tester);
 
-      // Attendance card opens Guests tab directly.
       await tap(tester, 'Attendance');
       expect(find.text('Аружан Демо'), findsOneWidget);
 
-      // Open guest -> Check in -> use bottom Back footer button to return to Guests.
       await tap(tester, 'Аружан Демо');
       await tap(tester, 'Check in');
       expect(find.text('Check-in recorded'), findsOneWidget);
       await tap(tester, 'Back');
       expect(find.text('Аружан Демо'), findsOneWidget);
 
-      // Open Settings -> Demo controls -> Back -> Back -> Back returns to Events.
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       await tap(tester, 'Demo controls');
@@ -227,7 +224,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Your events'), findsOneWidget);
 
-      // System back on the root Events screen never pops into an empty screen.
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('Your events'), findsOneWidget);

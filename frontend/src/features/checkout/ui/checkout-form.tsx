@@ -31,9 +31,9 @@ interface CheckoutFormProps {
   onRemovePromo?: () => void
   /** Applies a typed promo code; without it the field is hidden. */
   onApplyPromo?: (code: string) => Promise<void>
-  /** Secret from a private event's link; the server checks it again (SRS 4.2). */
+  /** Secret from a private event's link; the server checks it again. */
   accessToken?: string | null
-  /** Assigned-seating events pass the picked seats instead of quantities (SRS 4.3.1). */
+  /** Assigned-seating events pass the picked seats instead of quantities. */
   seats?: SelectedSeat[]
   /** Called when a seat was taken by someone else, so the map can refresh. */
   onSeatConflict?: () => void

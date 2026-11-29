@@ -32,7 +32,7 @@ class TicketService:
         tickets: list[Ticket] = []
         for item in order.items:
             for index in range(item.quantity):
-                # Each ticket keeps its section, row and seat (SRS 4.3.1).
+                # Each ticket keeps its section, row and seat.
                 seat_id = item.seats[index] if index < len(item.seats) else None
                 seat = layout.seats.get(seat_id) if layout and seat_id else None
                 ticket = Ticket(

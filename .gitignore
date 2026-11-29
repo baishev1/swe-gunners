@@ -304,39 +304,3 @@ temp/
 .webpack/
 .firebase/
 .sentryclirc
-
-# ---------------------------------------------------------------------------
-# Local assistant and automation tooling
-# ---------------------------------------------------------------------------
-.claude/
-.claude*/
-CLAUDE.md
-CLAUDE.local.md
-.agents/
-.agent/
-AGENTS.md
-AGENT.md
-.cursor/
-.cursorrules
-.cursorignore
-.windsurf/
-.windsurfrules
-.aider*
-.continue/
-.codeium/
-.copilot/
-.github/copilot-instructions.md
-.roo/
-.cline/
-.clinerules
-.gemini/
-GEMINI.md
-.junie/
-.sourcegraph/
-.tabnine/
-.mcp.json
-mcp.json
-.specstory/
-.ai/
-.llm/
-prompts/local/
