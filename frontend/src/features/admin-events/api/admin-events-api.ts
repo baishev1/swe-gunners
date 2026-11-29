@@ -44,7 +44,7 @@ export function useSuspendEvent() {
   })
 }
 
-/** Undoes a suspension; the event returns to the status it had before (SRS 4.12). */
+/** Undoes a suspension; the event returns to the status it had before. */
 export function useReinstateEvent() {
   const queryClient = useQueryClient()
   return useMutation({

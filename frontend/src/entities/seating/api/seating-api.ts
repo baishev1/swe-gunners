@@ -9,7 +9,7 @@ export const seatMapKeys = {
   byEvent: (eventId: string) => [...seatMapKeys.all, eventId] as const,
 }
 
-// Polls so seats other attendees hold or buy show up without a reload (SRS 4.3.1).
+// Polls so seats other attendees hold or buy show up without a reload.
 export function useSeatMap(eventId: string, access?: string | null, enabled = true) {
   return useQuery({
     queryKey: [...seatMapKeys.byEvent(eventId), access ?? ''],

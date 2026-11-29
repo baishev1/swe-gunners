@@ -29,7 +29,7 @@ export function clearAppliedPromo(eventId: string) {
   try {
     sessionStorage.removeItem(storageKey(eventId))
   } catch {
-    // Nothing stored, nothing to clear.
+    return
   }
 }
 

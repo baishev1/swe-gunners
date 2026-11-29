@@ -72,7 +72,7 @@ class SupportService:
     ) -> SupportCase:
         changed = case.status != data.status
         if changed:
-            # Event timeline entry (SRS 4.16); platform cases without an event still get one.
+            # Event timeline entry; platform cases without an event still get one.
             audit_log_service.record(
                 db,
                 action="support_status_changed",

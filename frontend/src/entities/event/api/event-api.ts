@@ -18,7 +18,7 @@ export function useEvents() {
   })
 }
 
-/** `access` is the secret from a private event's link (SRS 4.2). */
+/** `access` is the secret from a private event's link. */
 export function useEvent(eventId: string, access?: string | null) {
   return useQuery({
     queryKey: [...eventKeys.detail(eventId), access ?? ''],

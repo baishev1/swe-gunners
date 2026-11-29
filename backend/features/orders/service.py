@@ -53,7 +53,7 @@ class OrderService:
         try:
             seating_service.hold_seats(db, order)
         except IntegrityError:
-            # Another checkout holds or bought one of these seats (SRS 4.3.1).
+            # Another checkout holds or bought one of these seats.
             db.rollback()
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,

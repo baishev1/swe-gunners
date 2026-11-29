@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Input } from '@/shared/ui/input'
 import { Skeleton } from '@/shared/ui/skeleton'
 
-/** The secret link that opens a private event to guests (SRS 4.2). */
+/** The secret link that opens a private event to guests. */
 export function PrivateEventLink({ eventId }: { eventId: string }) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState(false)

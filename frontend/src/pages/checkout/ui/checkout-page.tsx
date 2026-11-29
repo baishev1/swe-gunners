@@ -17,7 +17,7 @@ export function CheckoutPage() {
   const access = searchParams.get('access')
   const event = useEvent(eventId, access)
   const ticketTypes = useTicketTypes(eventId, false, access)
-  // Events without their own policy show the platform default (SRS 4.9).
+  // Events without their own policy show the platform default.
   const refundPolicy = event.data?.refund_policy?.trim() || t('eventDetail.defaultRefundPolicy')
   const [promo, setPromo] = useState(() => getAppliedPromo(eventId))
   const removePromo = () => {
