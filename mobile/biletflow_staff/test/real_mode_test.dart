@@ -93,31 +93,26 @@ void main() {
     'Real mode shows attendance summary, Guests search, attendee detail, check-in and undo without removed route',
     (tester) async {
       final env = await _startRealApp(tester);
-      // No demo pill in real mode.
       expect(find.text('Demo'), findsNothing);
 
       await tester.tap(find.byKey(const ValueKey(demoEventId)));
       await tester.pumpAndSettle();
 
-      // Summary card renders in real mode (2 checked in, 4 registered, 2 remaining).
       expect(find.text('Attendance'), findsOneWidget);
       expect(find.text('Registered'), findsOneWidget);
       expect(find.text('Not arrived'), findsOneWidget);
       expect(find.text('4'), findsOneWidget);
       expect(find.text('2'), findsNWidgets(2));
 
-      // Guests destination is visible in real mode.
       expect(find.text('Guests'), findsOneWidget);
       await _tapText(tester, 'Guests');
 
-      // Search by email using backend EventAttendeeResponse rows.
       await tester.enterText(find.byType(EditableText), 'guest1@example.test');
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
       expect(find.text('Аружан Демо'), findsOneWidget);
       expect(find.text('Данияр Демо'), findsNothing);
 
-      // Tap guest to open detail, admit, then undo.
       await _tapText(tester, 'Аружан Демо');
       expect(find.text('Valid ticket'), findsOneWidget);
       await _tapText(tester, 'Check in');
@@ -127,7 +122,6 @@ void main() {
       await _tapText(tester, 'Confirm');
       expect(find.text('Check-in reversed'), findsOneWidget);
 
-      // Verify the removed checkin/tickets/detail route was never called.
       expect(
         env.recorder.paths.any((p) => p.contains('checkin/tickets/detail')),
         isFalse,
@@ -320,7 +314,6 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
 
-    // auth/me returns 401 -> session invalidated -> LoginScreen shown.
     expect(env.storage.token, isNull);
     expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('Your events'), findsNothing);
@@ -383,7 +376,6 @@ void main() {
       await tester.tap(find.byKey(const ValueKey(demoEventId)));
       await tester.pumpAndSettle();
 
-      // Open seated guest from Guests list (EventAttendeeResponse).
       await _tapText(tester, 'Guests');
       await _tapText(tester, 'Аружан Демо');
       expect(find.text('A / 2 / 12'), findsOneWidget);
@@ -391,14 +383,12 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
 
-      // Open general-admission guest from Guests list.
       await _tapText(tester, 'Kai Demo');
       expect(find.text('General admission'), findsOneWidget);
       expect(find.text('A / 2 / 12'), findsNothing);
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
 
-      // Verify seated and general-admission tickets via Scan -> Verify (TicketResponse).
       await _tapText(tester, 'Scan');
       await _tapText(tester, 'Enter code manually');
       await tester.enterText(find.byType(EditableText).first, 'DEMO-VALID');
